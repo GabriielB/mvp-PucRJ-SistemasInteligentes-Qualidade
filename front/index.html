@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risco em insuficiência cardíaca</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Risco de óbito em insuficiência cardíaca</h1>
+      <p>Preencha os dados do paciente para estimar o risco de óbito durante o acompanhamento.
+        O resultado vem de um modelo SVM treinado com o dataset Heart Failure Clinical Records (UCI).</p>
+    </header>
+
+    <div class="topo">
+      <form id="formulario" class="card" novalidate>
+        <label class="campo largo">
+          Nome do paciente
+          <input type="text" name="nome" maxlength="100" required placeholder="ex.: Maria Souza">
+        </label>
+
+        <div class="grade">
+          <label class="campo">
+            Idade (anos)
+            <input type="number" name="age" min="18" max="110" step="1" required>
+            <small>Entre 18 e 110</small>
+          </label>
+          <label class="campo">
+            Fração de ejeção (%)
+            <input type="number" name="ejection_fraction" min="10" max="80" step="1" required>
+            <small>Entre 10 e 80</small>
+          </label>
+          <label class="campo">
+            Creatinina sérica (mg/dL)
+            <input type="number" name="serum_creatinine" min="0.3" max="10" step="0.01" required>
+            <small>Entre 0,3 e 10</small>
+          </label>
+          <label class="campo">
+            Sódio sérico (mEq/L)
+            <input type="number" name="serum_sodium" min="110" max="150" step="1" required>
+            <small>Entre 110 e 150</small>
+          </label>
+          <label class="campo">
+            CPK (mcg/L)
+            <input type="number" name="creatinine_phosphokinase" min="20" max="8000" step="1" required>
+            <small>Entre 20 e 8.000</small>
+          </label>
+          <label class="campo">
+            Plaquetas (por mL)
+            <input type="number" name="platelets" min="20000" max="900000" step="1" required>
+            <small>Entre 20.000 e 900.000</small>
+          </label>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" name="anaemia"> Anemia</label>
+          <label><input type="checkbox" name="high_blood_pressure"> Hipertensão</label>
+        </div>
+
+        <div class="botoes">
+          <button type="reset" class="secundario">Limpar</button>
+          <button type="submit" id="avaliar">Avaliar risco</button>
+        </div>
+      </form>
+
+      <div id="resultado" class="card resultado">
+        <span class="rotulo">Resultado</span>
+        <h2 id="resultado-titulo">Aguardando dados</h2>
+        <div class="barra"><div id="barra-valor"></div></div>
+        <p id="resultado-texto">Preencha o formulário e clique em Avaliar risco.</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Pacientes avaliados</h2>
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Idade</th>
+              <th>Fração de ejeção</th>
+              <th>Creatinina</th>
+              <th>Sódio</th>
+              <th>Risco</th>
+              <th>Data</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+      <p id="lista-vazia">Nenhum paciente avaliado ainda.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
