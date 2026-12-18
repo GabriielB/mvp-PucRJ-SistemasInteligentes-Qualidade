@@ -134,6 +134,3 @@ requirements.txt
 run.py             sobe a aplicação
 ```
 
-## Segurança
-
-Dados de saúde são dados sensíveis pela LGPD. O dataset já vem anonimizado, o modelo só usa os atributos necessários, a API valida a faixa de cada valor antes de passar para o modelo e confere o hash do `modelo.pkl` antes de carregá-lo. Mais detalhes estão na seção 13 do notebook.
