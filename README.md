@@ -28,6 +28,10 @@ O notebook carrega o dataset direto pela URL da UCI, então não precisa fazer u
 
 No final, o notebook gera os arquivos `modelo.pkl`, `modelo.pkl.sha256` e `teste_holdout.csv`. Eles já estão no repositório, nas pastas `model/` e `tests/`, então não é preciso copiar nada para rodar a aplicação.
 
+## Vídeo
+
+https://drive.google.com/file/d/1BLUBlkyCFEZdJHhXUAjmnD8E5a9r7BzL/view?usp=sharing
+
 ## Modelo
 
 No notebook eu comparei KNN, Árvore de Decisão, Naive Bayes e SVM, com dados originais, padronizados (`StandardScaler`) e normalizados (`MinMaxScaler`), usando pipelines e validação cruzada estratificada com 10 partes. Depois otimizei os hiperparâmetros com `GridSearchCV`.
